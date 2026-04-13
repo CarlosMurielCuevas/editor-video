@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoEditor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de título personalizada -->
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <span class="app-logo">⬡</span>
+      <span class="app-name">VideoEditor</span>
+    </div>
+    <div class="titlebar-menu">
+      <span>Archivo</span>
+      <span>Editar</span>
+      <span>Ver</span>
+      <span id="menu-export">Exportar</span>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-minimize">─</button>
+      <button id="btn-maximize">□</button>
+      <button id="btn-close">✕</button>
+    </div>
+  </div>
+
+  <!-- Layout principal -->
+  <div class="app-layout">
+
+    <!-- Panel izquierdo: Medios -->
+    <div class="panel panel-media">
+      <div class="panel-header">
+        <span>Medios</span>
+        <button id="btn-import">+ Importar</button>
+      </div>
+      <div class="media-list" id="media-list">
+        <div class="media-empty">
+          <span>⬡</span>
+          <p>Importa clips para empezar</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel central: Preview -->
+    <div class="panel panel-preview">
+      <div class="panel-header">
+        <span>Preview</span>
+        <div class="preview-quality" id="preview-quality">720p</div>
+      </div>
+      <div class="preview-screen">
+        <video id="preview-video"></video>
+        <div class="preview-placeholder" id="preview-placeholder">
+          <span>⬡</span>
+          <p>Sin clip seleccionado</p>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <button id="btn-prev">⏮</button>
+        <button id="btn-rewind">⏪</button>
+        <button id="btn-play">▶</button>
+        <button id="btn-forward">⏩</button>
+        <button id="btn-next">⏭</button>
+        <div class="timecode" id="timecode">00:00:00:00</div>
+      </div>
+    </div>
+
+    <!-- Panel derecho: Propiedades -->
+    <div class="panel panel-properties">
+      <div class="panel-header">
+        <span>Propiedades</span>
+      </div>
+      <div class="properties-content" id="properties-content">
+        <div class="prop-empty">Selecciona un clip</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-section">
+    <div class="timeline-header">
+      <div class="timeline-tools">
+        <button class="tool-btn active" id="tool-select" title="Seleccionar">▲</button>
+        <button class="tool-btn" id="tool-cut" title="Cortar">✂</button>
+        <button class="tool-btn" id="tool-hand" title="Mano">✋</button>
+      </div>
+      <div class="timeline-zoom">
+        <button id="zoom-out">−</button>
+        <span id="zoom-level">100%</span>
+        <button id="zoom-in">+</button>
+      </div>
+    </div>
+
+    <div class="timeline-body">
+      <!-- Pistas -->
+      <div class="tracks-labels">
+        <div class="track-label">Video 1</div>
+        <div class="track-label">Video 2</div>
+        <div class="track-label audio">Audio 1</div>
+        <div class="track-label audio">Audio 2</div>
+      </div>
+      <div class="tracks-area" id="tracks-area">
+        <div class="timeline-ruler" id="timeline-ruler"></div>
+        <div class="track" id="track-v1" data-track="v1"></div>
+        <div class="track" id="track-v2" data-track="v2"></div>
+        <div class="track audio" id="track-a1" data-track="a1"></div>
+        <div class="track audio" id="track-a2" data-track="a2"></div>
+        <div class="playhead" id="playhead"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Exportar -->
+    <div class="modal-overlay" id="modal-export" style="display:none">
+    <div class="modal">
+        <div class="modal-header">
+        <span>Exportar Video</span>
+        <button id="modal-close">✕</button>
+        </div>
+        <div class="modal-body">
+        <div class="export-group">
+            <label>Resolución</label>
+            <select id="export-resolution">
+            <option value="480p">480p</option>
+            <option value="720p">720p</option>
+            <option value="1080p" selected>1080p</option>
+            <option value="4k">4K</option>
+            </select>
+        </div>
+        <div class="export-group">
+            <label>Calidad</label>
+            <select id="export-quality">
+            <option value="fast">Rápida (menor calidad)</option>
+            <option value="balanced" selected>Balanceada</option>
+            <option value="quality">Alta calidad (más lento)</option>
+            </select>
+        </div>
+        <div class="export-progress" id="export-progress" style="display:none">
+            <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text">Exportando...</div>
+        </div>
+        </div>
+        <div class="modal-footer">
+        <button id="btn-export-start">🎬 Exportar</button>
+        </div>
+    </div>
+    </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

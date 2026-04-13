@@ -1,0 +1,15 @@
+{
+  "name": "editor-video",
+  "version": "1.0.0",
+  "description": "Editor de video",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "electron": "^28.0.0",
+    "fluent-ffmpeg": "^2.1.3"
+  }
+}
